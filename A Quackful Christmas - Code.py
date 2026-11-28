@@ -411,10 +411,10 @@ def drawFloor10(ground_x, ground_y, moveSpeed):
         tile[1].y += ground_y
 
     # EY:
-        for i in centers:
-            for j in i:
-                j.x += ground_x
-                j.y += ground_y
+    for i in centers:
+        for j in i:
+            j.x += ground_x
+            j.y += ground_y
 
     #MW checks if there is a collision between the player and one the map tiles
     for tile in tile_list:
