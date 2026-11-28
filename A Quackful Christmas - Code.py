@@ -36,6 +36,18 @@ present_index = 0 #SH - Tracks what present the user is trying to find; is used 
 #There is one extra variable in this list, and all associated ones so the functions we created below can work
 present_appearances = [True, False, False, False, False, False, False, False]
 
+# EY: Enemy goose related variables
+step_combo = [0,0]
+frame_count = 0
+goose_move = 80
+scare_time = 0
+scary = False
+directions = [1,1]
+positions = [0,0]
+centers = [[], []]
+sprites = [[], []]
+step_max = [3,3]
+
 #MW game state variables
 introStart = True
 controlStart = None
@@ -90,10 +102,21 @@ full_heart = pygame.image.load("full_heart.png").convert_alpha()
 full_heart = pygame.transform.scale(full_heart, (70, 70))
 full_heart_rect = full_heart.get_rect(topright = (0, 730))
 
-#Goose image and rectangle *****
-enemy = pygame.image.load("goose_right.png").convert_alpha()
-enemy = pygame.transform.scale(enemy, (tile_size, tile_size))
-enemy_rect = enemy.get_rect(topright = (800,-1000))
+# EY Geese loading
+goose_forward = pygame.image.load("goose_up.png").convert_alpha()
+goose_forward = pygame.transform.scale(goose_forward, (tile_size,tile_size))
+goose_back = pygame.image.load("goose_down.png").convert_alpha()
+goose_back = pygame.transform.scale(goose_back, (tile_size,tile_size))
+goose_right = pygame.image.load("goose_right.png").convert_alpha()
+goose_right = pygame.transform.scale(goose_right, (tile_size,tile_size))
+goose_left = pygame.image.load("goose_left.png").convert_alpha()
+goose_left = pygame.transform.scale(goose_left, (tile_size,tile_size))
+
+for i in sprites:
+    i.append(goose_left.copy())
+    i.append(goose_right.copy())
+    i.append(goose_back.copy())
+    i.append(goose_forward.copy())
 
 #MS - Random Present Generator
 #After initiallizing the present images, I scaled them up to the same size as the tiles.
@@ -111,6 +134,112 @@ red_present = pygame.image.load('red_present.png')
 red_present = pygame.transform.scale(red_present, (tile_size, tile_size))
 purple_present = pygame.image.load('purple_present.png')
 purple_present = pygame.transform.scale(purple_present, (tile_size, tile_size))
+
+# EY: Goose Functions
+# EY setting the positions
+for i in range(4):
+    centers[0].append(sprites[0][i].get_rect(center = (800,400)))
+
+for i in range(4):
+    centers[1].append(sprites[1][i].get_rect(center = (1800,400)))
+
+def valid_range(center_val):
+    range_val = [1, 2, 3, 4]
+    temp_rect = center_val.copy()
+    for tile in tile_list:
+        temp_rect.x -= 20
+        if temp_rect.colliderect(tile[1]) and 1 in range_val:
+            range_val.remove(1)
+        temp_rect.x += 2 * 20
+        if temp_rect.colliderect(tile[1]) and 2 in range_val:
+            range_val.remove(2) 
+        temp_rect.x -= 20
+        temp_rect.y += 20
+        if temp_rect.colliderect(tile[1]) and 3 in range_val:
+            range_val.remove(3)
+        temp_rect.y -= 2 * 20
+        if temp_rect.colliderect(tile[1]) and 4 in range_val:
+            range_val.remove(4)
+        temp_rect.y += 20
+    return range_val
+
+def valid_move(goose_rect, goose_dir):
+    temp_rect = goose_rect.copy()
+    for tile in tile_list:
+        temp_rect.x -= 20
+        if temp_rect.colliderect(tile[1]) and goose_dir == 1:
+            return False
+        temp_rect.x += 2 * 20
+        if temp_rect.colliderect(tile[1]) and goose_dir == 2:
+            return False
+        temp_rect.x -= 20
+        temp_rect.y += 20
+        if temp_rect.colliderect(tile[1]) and goose_dir == 3:
+            return False
+        temp_rect.y -= 2 * 20
+        if temp_rect.colliderect(tile[1]) and goose_dir == 4:
+            return False
+        temp_rect.y += 20
+    return True
+
+#EY Goose Movement Function
+def goose_movement(timer, center_list, sprite_list, index):
+    if timer % 30 == 0 and timer != 0:
+        range_value = valid_range(center_list[0])
+        if range_value != []:
+            if not valid_move(center_list[0], directions[index]) and step_combo[index] != 0:
+                directions[index] = random.choice(range_value)
+                step_combo[index] = 0
+            else:
+                if step_combo[index] == 0:
+                    if len(range_value) >= 2 and directions[index] in range_value:
+                        range_value.remove(directions[index])
+                    directions[index] = random.choice(range_value)
+                    step_combo[index] = 1
+                else:
+                    step_combo[index] += 1
+            if step_combo[index] >= step_max[index]:
+                step_max[index] = random.randint(3,10)
+                step_combo[index] = 0
+        else:
+            if directions[index] == 1:
+                directions[index] = 2
+            elif directions[index] == 2:
+                directions[index] = 1
+            elif directions[index] == 3:
+                directions[index] = 4
+            else:
+                directions[index] = 3
+            step_combo[index] = 2
+        if directions[index] == 1:
+            screen.blit(sprite_list[0], center_list[0])
+            for i in center_list:
+                i.x -= goose_move
+            positions[index] = 1
+        elif directions[index] == 2:
+            screen.blit(sprite_list[1], center_list[1])
+            for i in center_list:
+                i.x += goose_move
+            positions[index] = 2
+        elif directions[index] == 3:
+            screen.blit(sprite_list[2], center_list[2])
+            for i in center_list:
+                i.y += goose_move
+            positions[index] = 3
+        elif directions[index] == 4:
+            screen.blit(sprite_list[3], center_list[3])
+            for i in center_list:
+                i.y -= goose_move
+            positions[index] = 4
+    else:
+        if positions[index] == 1:
+            screen.blit(sprite_list[0], center_list[0])
+        elif positions[index] == 2:
+            screen.blit(sprite_list[1], center_list[1])
+        elif positions[index] == 3:
+            screen.blit(sprite_list[2], center_list[2])
+        else:
+            screen.blit(sprite_list[3], center_list[3])
 
 #MS - Using the rectangle method, I set six different positions for each of the 7 presents.
 #Using the random module, each of these functions will choose one of the six different positions and place the present on the set coordinates.
@@ -267,10 +396,7 @@ def drawFloor10(ground_x, ground_y, moveSpeed):
     #MW Moves the ground rectangles
     ground_rect.y += ground_y
     ground_rect.x += ground_x
-    
-    #SH - Moves the enemy *****
-    enemy_rect.x += ground_x 
-    enemy_rect.y += ground_y 
+
     
     #MW moves the present item rectangles
     for i in range(7):
@@ -283,7 +409,13 @@ def drawFloor10(ground_x, ground_y, moveSpeed):
         tile[1].x += ground_x
         #moves y component of tile rectangle
         tile[1].y += ground_y
-        
+
+    # EY:
+        for i in centers:
+            for j in i:
+                j.x += ground_x
+                j.y += ground_y
+
     #MW checks if there is a collision between the player and one the map tiles
     for tile in tile_list:
         
@@ -294,29 +426,39 @@ def drawFloor10(ground_x, ground_y, moveSpeed):
                 ground_rect.x += moveSpeed
                 for i in range(7):
                     random_present_list[i].x += moveSpeed
-                enemy_rect.x += moveSpeed #*****
-                
+                # EY:
+                for i in centers:
+                    for j in i:
+                        j.x += moveSpeed
             #MW if the x component of movement is more than zero all the objects are moved to the left to keep the objects in their original positions as they should not move if the player collides with a tile
             elif ground_x > 0:
                 ground_rect.x -= moveSpeed
                 for i in range(7):
                     random_present_list[i].x -= moveSpeed
-                enemy_rect.x -= moveSpeed #*****
+                # EY:
+                for i in centers:
+                    for j in i:
+                        j.x -= moveSpeed
             
             #MW if the y component of movement is less than zero all the objects are moved to down to keep the objects in their original positions as they should not move if the player collides with a tile
             if ground_y < 0:
                 ground_rect.y += moveSpeed
                 for i in range(7):
                     random_present_list[i].y += moveSpeed
-                enemy_rect.y += moveSpeed #*****
+                # EY:
+                for i in centers:
+                    for j in i:
+                        j.y += moveSpeed
             
             #MW if the y component of movement is more than zero all the objects are moved to the left to to keep the objects in their original positions as they should not move if the player collides with a tile
             elif ground_y > 0:
                 ground_rect.y -= moveSpeed
                 for i in range(7):
                     random_present_list[i].y -= moveSpeed
-                enemy_rect.y -= moveSpeed #*****
-            
+                # EY:
+                for i in centers:
+                    for j in i:
+                        j.y -= moveSpeed
             
             for tile in tile_list:
                 #MW if the x component of movement is less than zero all the tiles are moved to the right to move the player object out of collision
@@ -399,9 +541,6 @@ def showLives():
         full_heart_rect.y = 700
         screen.blit(full_heart, full_heart_rect)
 
-#SH - Blits the enemy onto the screen *****
-def showEnemy():
-    screen.blit(enemy, enemy_rect)
 
 #MS - This matrix-list makes up the entirety of the map. 
 #It is a really efficient way to blit hundreds of objects without taking up hundreds of lines of code.
@@ -542,10 +681,13 @@ while True:
                     collected_presents.append([present_image_list[present_index],random_present_list[present_index]])
                     present_index+=1
         
-        #SH - Checks if the user collides with the enemy *****
-        if player_rect.colliderect(enemy_rect):
-            lives-=1
-            enemy_rect.x -= 250
+        #SH - Checks if the user collides with the enemy 
+        # EY: I'm unsure if going back 250 will cause a bug or not...
+        for i in centers:
+            if player_rect.colliderect(i[0]):
+                lives-=1
+                for j in i:
+                    j.x -= 250
             
         #MW checks if the user pressed the screen            
         if event.type == pygame.MOUSEBUTTONDOWN:
@@ -584,13 +726,16 @@ while True:
         drawFloor10(ground_x, ground_y, moveSpeed)
         player_pos = movePlayer(player_pos, ground_x, ground_y)
         presentAppearance()
+        # EY:
+        for i in range(len(centers)):
+            goose_movement(frame_count, centers[i], sprites[i], i)
         #MW shows all the present you collected at the top left corner of your screen
         showPresents(collected_presents)
         #MW gets the score value
         score = display_score()
-        showEnemy() #*****
         #SH - Shows the user's lives in the bottom left
         showLives()
+        frame_count += 1
     
     #SH - Checks if the player lost all their lives
     if lives == 0:
@@ -632,7 +777,10 @@ while True:
             random_red_present = initialize_present_position(red_present, red_present_random_positions)
             random_purple_present = initialize_present_position(purple_present, purple_present_random_positions)
             random_present_list = [random_blue_present, random_orange_present, random_green_present, random_yellow_present, random_teal_present, random_red_present, random_purple_present, random_purple_present]
-            enemy_rect = enemy.get_rect(topright = (800,-1000)) #SH - Resets the position of the enemy (Will need to change) *****
+            for i in range(4):
+                centers[0].append(sprites[0][i].get_rect(center = (800,400)))
+            for i in range(4):
+                centers[1].append(sprites[1][i].get_rect(center = (1800,400))) #SH - Resets the position of the enemy (#EY) 
             startOver = False
         
     #MW checks if all the presents were collected
@@ -675,7 +823,10 @@ while True:
             random_red_present = initialize_present_position(red_present, red_present_random_positions)
             random_purple_present = initialize_present_position(purple_present, purple_present_random_positions)
             random_present_list = [random_blue_present, random_orange_present, random_green_present, random_yellow_present, random_teal_present, random_red_present, random_purple_present, random_purple_present]
-            enemy_rect = enemy.get_rect(topright = (800,-1000)) #*****
+            for i in range(4):
+                centers[0].append(sprites[0][i].get_rect(center = (800,400)))
+            for i in range(4):
+                centers[1].append(sprites[1][i].get_rect(center = (1800,400))) # EY
             startOver = False
             
     #MW updates the screen        
