@@ -13,8 +13,6 @@ import pygame , sys
 from pygame import *
 from sys import exit
 import math
-
-#SH: Imports only the randint function from the random library
 import random
 
 #MW defines all the variables
