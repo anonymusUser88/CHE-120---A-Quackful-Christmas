@@ -159,7 +159,7 @@ for i in range(4):
     centers[6].append(sprites[5][i].get_rect(center = (800,405)))
     centers[7].append(sprites[5][i].get_rect(center = (675,1930)))
     centers[8].append(sprites[5][i].get_rect(center = (415,-230)))
-    centers[9].append(sprites[5][i].get_rect(center = (1755,310)))
+    centers[9].append(sprites[5][i].get_rect(center = (2000,500)))
 
 def valid_range(center_val):
     range_val = [1, 2, 3, 4]
@@ -833,7 +833,7 @@ while True:
                 centers[6].append(sprites[5][i].get_rect(center = (800,405)))
                 centers[7].append(sprites[5][i].get_rect(center = (675,1930)))
                 centers[8].append(sprites[5][i].get_rect(center = (415,-230)))
-                centers[9].append(sprites[5][i].get_rect(center = (1755,310)))#SH - Resets the position of the enemy (#EY)
+                centers[9].append(sprites[5][i].get_rect(center = (2000,500)))#SH - Resets the position of the enemy (#EY)
             scare_time = 0
             scary = False
             step_combo = [0,0,0,0,0,0,0,0,0,0]
@@ -903,7 +903,7 @@ while True:
                 centers[6].append(sprites[5][i].get_rect(center = (800,405)))
                 centers[7].append(sprites[5][i].get_rect(center = (675,1930)))
                 centers[8].append(sprites[5][i].get_rect(center = (415,-230)))
-                centers[9].append(sprites[5][i].get_rect(center = (1755,310)))#SH - Resets the position of the enemy (#EY)
+                centers[9].append(sprites[5][i].get_rect(center = (2000,500)))#SH - Resets the position of the enemy (#EY)
             scare_time = 0
             scary = False
             step_combo = [0,0,0,0,0,0,0,0,0,0]
