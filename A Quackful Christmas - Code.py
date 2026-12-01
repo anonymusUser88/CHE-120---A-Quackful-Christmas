@@ -1,7 +1,7 @@
 #Department of Chemical Engineering, Faculty of Engineering
 #University of Waterloo
 #26/11/2026
-#MW = Marcus Wright, MS = Michael Small - Original Comments
+#MW = Marcus Wright, MS = Michael Small - Original Comments 
 
 #SH = Sethumi Hapuarachchi
 #MF = Manal Fatima
@@ -12,6 +12,7 @@
 import pygame , sys
 from pygame import *
 from sys import exit
+import math
 
 #SH: Imports only the randint function from the random library
 import random
@@ -553,6 +554,36 @@ def showLives():
         full_heart_rect.y = 700
         screen.blit(full_heart, full_heart_rect)
 
+def point_arrow():
+    if present_index>= 7:
+        return None
+    return random_present_list[present_index]
+
+
+def draw_arrow():
+    #MF targets where to draw the arrow
+    target = point_arrow()
+    if target is None:
+        return
+    #MF calculates the center of the target to point at it accurately and creates a straight line to point at
+    dx = target.centerx - player_rect.centerx
+    dy = target.centery - player_rect.centery
+    distance = math.hypot(dx,dy)
+    #MF arrow disappears when player is next to present 
+    if distance <130:
+        return
+
+    #MF calculates angle to arrow to figure out how to rotate the arrow image to point
+    angle = math.degrees(math.atan2(-dy, dx))
+    rotated_arrow = pygame.transform.rotate(arrow, angle)
+    
+    arrow_x = player_rect.centerx + (dx / distance * 80)
+    arrow_y = player_rect.centery + (dy / distance * 80)
+    arrow_rect = rotated_arrow.get_rect(center = (arrow_x, arrow_y))
+    screen.blit(rotated_arrow, arrow_rect)
+
+
+
 
 #MS - This matrix-list makes up the entirety of the map. 
 #It is a really efficient way to blit hundreds of objects without taking up hundreds of lines of code.
@@ -733,6 +764,10 @@ while True:
         drawFloor10(ground_x, ground_y, moveSpeed)
         player_pos = movePlayer(player_pos, ground_x, ground_y)
         presentAppearance()
+
+        #MF call arrow function
+        draw_arrow()
+        
         # EY:
         for i in range(len(centers)):
             goose_movement(frame_count, centers[i], sprites[i], i)
