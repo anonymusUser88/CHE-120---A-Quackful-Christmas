@@ -310,7 +310,18 @@ StartGame = font_size_60.render('Start Game', True, "Black", "White")
 StartGameRect = StartGame.get_rect() 
 StartGameRect.center = (600, 600)
 
-font_size_40 = pygame.font.Font('my_font.ttf', 40)
+font_size_40 = pygame.font.Font('nice_font.ttf', 60)
+
+#MF playing music
+#initializes all the game sound effects and the game music
+pickUpSound = pygame.mixer.Sound('present_pick_up.mp3') 
+pickUpSound.set_volume(0.8)
+pygame.mixer.music.load('jingle_bells.mp3')
+quack = pygame.mixer.Sound('random_quack.mp3')
+#plays the game music in a infinite loop
+pygame.mixer.music.play(-1, 0.0)
+quack.play(loops = -1)
+
 
 #MS - These are the fonts and messages for the how to play screen.
 #These fonts are converted to rectangles so they can be placed acurately on the screen.
