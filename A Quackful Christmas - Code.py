@@ -154,7 +154,7 @@ purple_present = pygame.transform.scale(purple_present, (tile_size, tile_size))
 for i in range(4):
     centers[0].append(sprites[0][i].get_rect(center = (1305,1390)))
     centers[1].append(sprites[1][i].get_rect(center = (-495,3010)))
-    centers[2].append(sprites[2][i].get_rect(center = (2385,405)))
+    centers[2].append(sprites[2][i].get_rect(center = (800,200)))
     centers[3].append(sprites[3][i].get_rect(center = (2025,675)))
     centers[4].append(sprites[4][i].get_rect(center = (1845,-585)))
 
@@ -821,6 +821,23 @@ while True:
         #MW reinitializes all the variables so that the game can start again at the exact same state
         if startOver:
             #MW makes it so the user isnt prompted with press e too pick a present in their second playthrough
+            for i in centers:
+                i.clear()
+            for i in range(4):
+                centers[0].append(sprites[0][i].get_rect(center = (1305,1390)))
+                centers[1].append(sprites[1][i].get_rect(center = (-495,3010)))
+                centers[2].append(sprites[2][i].get_rect(center = (800,200)))
+                centers[3].append(sprites[3][i].get_rect(center = (2025,675)))
+                centers[4].append(sprites[4][i].get_rect(center = (1845,-585)))#SH - Resets the position of the enemy (#EY)
+            scary = False
+            grace = False
+            scare_time = 0
+            grace_time = 0
+            step_combo = [0,0,0,0,0]
+            frame_count = 0
+            directions = [1,1,1,1,1]
+            positions = [0,0,0,0,0]
+            step_max = [3,3,3,3,3]
             timesPlayed +=1
             #MW gets new start time 
             start_time = pygame.time.get_ticks()
@@ -877,6 +894,23 @@ while True:
         screen.blit(score_message,score_message_rect)
         
         if startOver:
+            for i in centers:
+                i.clear()
+            for i in range(4):
+                centers[0].append(sprites[0][i].get_rect(center = (1305,1390)))
+                centers[1].append(sprites[1][i].get_rect(center = (-495,3010)))
+                centers[2].append(sprites[2][i].get_rect(center = (800,200)))
+                centers[3].append(sprites[3][i].get_rect(center = (2025,675)))
+                centers[4].append(sprites[4][i].get_rect(center = (1845,-585)))#SH - Resets the position of the enemy (#EY)
+            scary = False
+            grace = False
+            scare_time = 0
+            grace_time = 0
+            step_combo = [0,0,0,0,0]
+            frame_count = 0
+            directions = [1,1,1,1,1]
+            positions = [0,0,0,0,0]
+            step_max = [3,3,3,3,3]
             timesPlayed +=1
             start_time = pygame.time.get_ticks()
             ground_rect.x = -7*tile_size
