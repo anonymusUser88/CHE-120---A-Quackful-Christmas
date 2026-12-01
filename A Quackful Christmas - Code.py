@@ -324,7 +324,8 @@ quack = pygame.mixer.Sound('random_quack.mp3')
 #plays the game music in a infinite loop
 pygame.mixer.music.play(-1, 0.0)
 quack.play(loops = -1)
-
+jumpScareQuack = pygame.mixer.Sound('quack_scare.mp3')
+jumpScareQuack.set_volume(1.0)
 
 #MS - These are the fonts and messages for the how to play screen.
 #These fonts are converted to rectangles so they can be placed acurately on the screen.
@@ -793,6 +794,8 @@ while True:
                 scary = True
                 grace = True
                 lives -= 1
+                jumpScareQuack.play()
+
         if grace:
             if grace_time <= 100:
                 grace_time += 1
