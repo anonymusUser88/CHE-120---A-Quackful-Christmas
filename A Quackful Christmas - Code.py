@@ -300,12 +300,12 @@ present_image_list = [blue_present, orange_present, green_present, yellow_presen
 random_present_list = [random_blue_present, random_orange_present, random_green_present, random_yellow_present, random_teal_present, random_red_present, random_purple_present, random_purple_present]
 
 #MW imports fonts and defines word objects and rectangles for each word object
-font_size_80 = pygame.font.Font('my_font.ttf', 80)
+font_size_80 = pygame.font.Font('nice_font.ttf', 80)
 TitleSurface = font_size_80.render('A Quackful Christmas', True, "Black", "White") 
 TitleSurfaceRect = TitleSurface.get_rect() 
 TitleSurfaceRect.center = (600, 300)
 
-font_size_60 = pygame.font.Font('my_font.ttf', 60)
+font_size_60 = pygame.font.Font('nice_font.ttf', 60)
 StartGame = font_size_60.render('Start Game', True, "Black", "White")
 StartGameRect = StartGame.get_rect() 
 StartGameRect.center = (600, 600)
@@ -393,7 +393,7 @@ def how_to_play():
 
 #MS - This is the function that, when called, remindes the player to click e to pick up a present.
 def click_e():
-    font = pygame.font.Font('my_font.ttf', 40)
+    font = pygame.font.Font('nice_font.ttf', 40)
     e_button = font.render('click E to pick up', False, (0,0,0))
     e_button_rect = e_button.get_rect(center = (400,400))
     screen.blit(e_button, e_button_rect)
