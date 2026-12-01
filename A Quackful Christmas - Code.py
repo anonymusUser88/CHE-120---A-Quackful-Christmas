@@ -329,7 +329,7 @@ How_To_Play_Rect = How_To_Play.get_rect(center = (600,100))
 Next_Button = font_size_40.render('Next', True, 'Black', 'Yellow')
 Next_Button_Rect = Next_Button.get_rect(center = (1100,700))
 
-Instructions_1 = font_size_40.render('Press the \"a\", \"s\", \"w\" and \"d\" keys to move.', True, 'Black', 'Grey')
+Instructions_1 = font_size_40.render('Press the \"a\", \"s\", \"w\" and \"d\" keys \n or the arrow keys to move.', True, 'Black', 'Grey')
 Instructions_1_Rect = Instructions_1.get_rect(center = (600,300))
 
 Instructions_2 = font_size_40.render('Collect all 7 presents as fast as possible.', True, 'Black', 'Grey')
@@ -694,28 +694,28 @@ while True:
         #MW if a button is pressed
         if event.type == pygame.KEYDOWN:
             #MW if the a button is pressed then the x portion of movement is set to the movespeed
-            if event.key == pygame.K_a: 
+            if event.key == pygame.K_a or event.key == pygame.K_LEFT: 
                 ground_x=moveSpeed
             #MW if the d button is pressed then the x portion of movement is set to the negative movespeed    
-            elif event.key == pygame.K_d:
+            elif event.key == pygame.K_d or event.key == pygame.K_RIGHT:
                 ground_x=-moveSpeed
             #MW if the w button is pressed then the y portion of movement is set to the movespeed    
-            elif event.key == pygame.K_w: 
+            elif event.key == pygame.K_w or event.key == pygame.K_UP: 
                 ground_y=moveSpeed
             #MW if the s button is pressed then the y portion of movement is set to the negative movespeed      
-            elif event.key == pygame.K_s: 
+            elif event.key == pygame.K_s or event.key == pygame.K_DOWN: 
                 ground_y=-moveSpeed
                 
         #MW if a button that was pressed is no longer pressed        
         if event.type == pygame.KEYUP:
             #MW sets the x and y components of movement to zero so the player stop moving if the key that was unpressed was w, a, s, or d
-            if event.key == pygame.K_a:
+            if event.key == pygame.K_a or event.key == pygame.K_LEFT:
                 ground_x=0       
-            elif event.key == pygame.K_d:
+            elif event.key == pygame.K_d or event.key == pygame.K_RIGHT:
                 ground_x=0     
-            elif event.key == pygame.K_w: 
+            elif event.key == pygame.K_w or event.key == pygame.K_UP: 
                 ground_y=0     
-            elif event.key == pygame.K_s: 
+            elif event.key == pygame.K_s or event.key == pygame.K_DOWN: 
                 ground_y=0
         
         #MS - This checks if the player collides with the present 
