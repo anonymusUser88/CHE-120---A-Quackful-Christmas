@@ -37,16 +37,18 @@ present_index = 0 #SH - Tracks what present the user is trying to find; is used 
 present_appearances = [True, False, False, False, False, False, False, False]
 
 # EY: Enemy goose related variables
-step_combo = [0,0]
+step_combo = [0,0,0,0,0]
 frame_count = 0
 goose_move = 80
 scare_time = 0
 scary = False
-directions = [1,1]
-positions = [0,0]
-centers = [[], []]
-sprites = [[], []]
-step_max = [3,3]
+directions = [1,1,1,1,1]
+positions = [0,0,0,0,0]
+centers = [[], [], [], [], []]
+sprites = [[], [], [], [], []]
+step_max = [3,3,3,3,3]
+grace_time = 0
+grace = False
 
 #MW game state variables
 introStart = True
@@ -118,6 +120,13 @@ for i in sprites:
     i.append(goose_back.copy())
     i.append(goose_forward.copy())
 
+goose_jumpscare = pygame.image.load("goose_jumpscare.png").convert_alpha()
+goose_jumpscare = pygame.transform.scale(goose_jumpscare, (500,500))
+
+grace_block = pygame.image.load("grace_aura.png").convert_alpha()
+grace_block = pygame.transform.scale(grace_block, (70,70))
+grace_block.set_alpha(128)
+
 #MS - Random Present Generator
 #After initiallizing the present images, I scaled them up to the same size as the tiles.
 blue_present = pygame.image.load('blue_present.png')
@@ -138,53 +147,56 @@ purple_present = pygame.transform.scale(purple_present, (tile_size, tile_size))
 # EY: Goose Functions
 # EY setting the positions
 for i in range(4):
-    centers[0].append(sprites[0][i].get_rect(center = (800,400)))
-
-for i in range(4):
-    centers[1].append(sprites[1][i].get_rect(center = (1800,400)))
+    centers[0].append(sprites[0][i].get_rect(center = (1305,1390)))
+    centers[1].append(sprites[1][i].get_rect(center = (-495,3010)))
+    centers[2].append(sprites[2][i].get_rect(center = (2385,405)))
+    centers[3].append(sprites[3][i].get_rect(center = (2025,675)))
+    centers[4].append(sprites[4][i].get_rect(center = (1845,-585)))
 
 def valid_range(center_val):
     range_val = [1, 2, 3, 4]
     temp_rect = center_val.copy()
-    for tile in tile_list:
-        temp_rect.x -= 20
-        if temp_rect.colliderect(tile[1]) and 1 in range_val:
-            range_val.remove(1)
-        temp_rect.x += 2 * 20
-        if temp_rect.colliderect(tile[1]) and 2 in range_val:
-            range_val.remove(2) 
-        temp_rect.x -= 20
-        temp_rect.y += 20
-        if temp_rect.colliderect(tile[1]) and 3 in range_val:
-            range_val.remove(3)
-        temp_rect.y -= 2 * 20
-        if temp_rect.colliderect(tile[1]) and 4 in range_val:
-            range_val.remove(4)
-        temp_rect.y += 20
+    for s in range(20, 61, 20):
+        for tile in tile_list:
+            temp_rect.x -= s
+            if temp_rect.colliderect(tile[1]) and 1 in range_val:
+                range_val.remove(1)
+            temp_rect.x += 2 * s
+            if temp_rect.colliderect(tile[1]) and 2 in range_val:
+                range_val.remove(2) 
+            temp_rect.x -= s
+            temp_rect.y += s
+            if temp_rect.colliderect(tile[1]) and 3 in range_val:
+                range_val.remove(3)
+            temp_rect.y -= 2 * s
+            if temp_rect.colliderect(tile[1]) and 4 in range_val:
+                range_val.remove(4)
+            temp_rect.y += s
     return range_val
 
 def valid_move(goose_rect, goose_dir):
     temp_rect = goose_rect.copy()
-    for tile in tile_list:
-        temp_rect.x -= 20
-        if temp_rect.colliderect(tile[1]) and goose_dir == 1:
-            return False
-        temp_rect.x += 2 * 20
-        if temp_rect.colliderect(tile[1]) and goose_dir == 2:
-            return False
-        temp_rect.x -= 20
-        temp_rect.y += 20
-        if temp_rect.colliderect(tile[1]) and goose_dir == 3:
-            return False
-        temp_rect.y -= 2 * 20
-        if temp_rect.colliderect(tile[1]) and goose_dir == 4:
-            return False
-        temp_rect.y += 20
+    for s in range(20, 61, 20):
+        for tile in tile_list:
+            temp_rect.x -= s
+            if temp_rect.colliderect(tile[1]) and goose_dir == 1:
+                return False
+            temp_rect.x += 2 * s
+            if temp_rect.colliderect(tile[1]) and goose_dir == 2:
+                return False
+            temp_rect.x -= s
+            temp_rect.y += s
+            if temp_rect.colliderect(tile[1]) and goose_dir == 3:
+                return False
+            temp_rect.y -= 2 * s
+            if temp_rect.colliderect(tile[1]) and goose_dir == 4:
+                return False
+            temp_rect.y += s
     return True
 
 #EY Goose Movement Function
 def goose_movement(timer, center_list, sprite_list, index):
-    if timer % 30 == 0 and timer != 0:
+    if timer % 20 == 0 and timer != 0:
         range_value = valid_range(center_list[0])
         if range_value != []:
             if not valid_move(center_list[0], directions[index]) and step_combo[index] != 0:
@@ -682,13 +694,8 @@ while True:
                     present_index+=1
         
         #SH - Checks if the user collides with the enemy 
-        # EY: I'm unsure if going back 250 will cause a bug or not...
-        for i in centers:
-            if player_rect.colliderect(i[0]):
-                lives-=1
-                for j in i:
-                    j.x -= 250
-            
+        # EY: I'm unsure if going back 250 will cause a bug or not... 
+
         #MW checks if the user pressed the screen            
         if event.type == pygame.MOUSEBUTTONDOWN:
             #MW checks if the user pressed the start button in the intro
@@ -733,12 +740,33 @@ while True:
         showPresents(collected_presents)
         #MW gets the score value
         score = display_score()
+        frame_count += 1
         #SH - Shows the user's lives in the bottom left
         showLives()
-        frame_count += 1
+        goose_jumpscare_rect = goose_jumpscare.get_rect(center=(player_rect.x, player_rect.y))
+        grace_block_rect = player_rect.copy()
+        for i in centers:
+            if player_rect.colliderect(i[0]) and not grace:
+                scary = True
+                grace = True
+                lives -= 1
+        if grace:
+            if grace_time <= 100:
+                grace_time += 1
+                screen.blit(grace_block, grace_block_rect)
+            else:
+                grace = False
+                grace_time = 0
+        if scary:
+            if scare_time <= 50:
+                screen.blit(goose_jumpscare, goose_jumpscare_rect)
+                scare_time += 1
+            else:
+                scary = False
+                scare_time = 0
     
     #SH - Checks if the player lost all their lives
-    if lives == 0:
+    if lives <= 0:
         controlStart = False
         
         screen.fill('Black')
@@ -777,11 +805,16 @@ while True:
             random_red_present = initialize_present_position(red_present, red_present_random_positions)
             random_purple_present = initialize_present_position(purple_present, purple_present_random_positions)
             random_present_list = [random_blue_present, random_orange_present, random_green_present, random_yellow_present, random_teal_present, random_red_present, random_purple_present, random_purple_present]
+            for i in centers:
+                i.clear()
             for i in range(4):
-                centers[0].append(sprites[0][i].get_rect(center = (800,400)))
-            for i in range(4):
-                centers[1].append(sprites[1][i].get_rect(center = (1800,400))) #SH - Resets the position of the enemy (#EY) 
+                centers[0].append(sprites[0][i].get_rect(center = (1305,1390)))
+                centers[1].append(sprites[1][i].get_rect(center = (-495,3010)))
+                centers[2].append(sprites[2][i].get_rect(center = (2385,405)))
+                centers[3].append(sprites[3][i].get_rect(center = (2025,675)))
+                centers[4].append(sprites[4][i].get_rect(center = (1845,-585))) #SH - Resets the position of the enemy (#EY) 
             startOver = False
+            
         
     #MW checks if all the presents were collected
     if len(collected_presents)==7:
@@ -823,10 +856,14 @@ while True:
             random_red_present = initialize_present_position(red_present, red_present_random_positions)
             random_purple_present = initialize_present_position(purple_present, purple_present_random_positions)
             random_present_list = [random_blue_present, random_orange_present, random_green_present, random_yellow_present, random_teal_present, random_red_present, random_purple_present, random_purple_present]
+            for i in centers:
+                i.clear()
             for i in range(4):
-                centers[0].append(sprites[0][i].get_rect(center = (800,400)))
-            for i in range(4):
-                centers[1].append(sprites[1][i].get_rect(center = (1800,400))) # EY
+                centers[0].append(sprites[0][i].get_rect(center = (1305,1390)))
+                centers[1].append(sprites[1][i].get_rect(center = (-495,3010)))
+                centers[2].append(sprites[2][i].get_rect(center = (2385,405)))
+                centers[3].append(sprites[3][i].get_rect(center = (2025,675)))
+                centers[4].append(sprites[4][i].get_rect(center = (1845,-585))) # EY
             startOver = False
             
     #MW updates the screen        
