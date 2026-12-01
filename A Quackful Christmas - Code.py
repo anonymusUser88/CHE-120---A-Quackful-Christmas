@@ -152,7 +152,7 @@ purple_present = pygame.transform.scale(purple_present, (tile_size, tile_size))
 for i in range(4):
     centers[0].append(sprites[0][i].get_rect(center = (1305,1390)))
     centers[1].append(sprites[1][i].get_rect(center = (-495,3010)))
-    centers[2].append(sprites[2][i].get_rect(center = (2385,405)))
+    centers[2].append(sprites[2][i].get_rect(center = (800,200)))
     centers[3].append(sprites[3][i].get_rect(center = (2025,675)))
     centers[4].append(sprites[4][i].get_rect(center = (1845,-585)))
 
@@ -266,15 +266,15 @@ blue_present_random_positions = [(1305,1390),(-495,3010),(2385,405),(2025,675),(
 
 orange_present_random_positions = [(-495, -1490),(315, -230),(1000, 895),(2115, -230),(3465, 40),(1800, 1900)]
 
-green_present_random_positions = [(-270,3060),(2000,3035),(3300,3050),(2450,540),(3300,-1530),(800,-1260)]
+green_present_random_positions = [(675,1930),(3280,1750),(3460,2830),(1755, 310),(855,-140),(-45,-410)]
 
-yellow_present_random_positions = [(-270,-3060),(2000,900),(2800,-100),(500,200),(1800,1900),(220,1260)]
+yellow_present_random_positions = [(1305,1390),(-495,3010),(855,-140),(1000, 895),(675,1930),(-495, -1490)]
 
-teal_present_random_positions = [(-270,3060),(2000,3035),(3300,3050),(2450,540),(3300,-1530),(800,-1260)]
+teal_present_random_positions = [(1755, 310),(1000, 895),(2385,405),(1845,-585),(-45,-410),(3460,2830)]
 
-red_present_random_positions = [(220,1260),(1800,1900),(500,200),(2800,-100),(1000,900),(-300,-1260)]
+red_present_random_positions = [(1305,1390),(1755, 310),(315, -230),(2385,1935),(3280,1750),(3460,2830)]
 
-purple_present_random_positions = [(800,-1260),(3300,-1530),(2450,540),(3300,3050),(2000,3035),(-270,3060)]
+purple_present_random_positions = [(-495,3010),(1800, 1900),(315, -230),(2385,405),(2025,675),(675,1930)]
 
 #SH - A function that initializes the position of a present; its parameters are the present, and the associated list of potential positions.
 #The function chooses a random position from the associated list, and returns the rectangle of the present at that position.
@@ -298,17 +298,28 @@ present_image_list = [blue_present, orange_present, green_present, yellow_presen
 random_present_list = [random_blue_present, random_orange_present, random_green_present, random_yellow_present, random_teal_present, random_red_present, random_purple_present, random_purple_present]
 
 #MW imports fonts and defines word objects and rectangles for each word object
-font_size_80 = pygame.font.Font('my_font.ttf', 80)
+font_size_80 = pygame.font.Font('nice_font.ttf', 80)
 TitleSurface = font_size_80.render('A Quackful Christmas', True, "Black", "White") 
 TitleSurfaceRect = TitleSurface.get_rect() 
 TitleSurfaceRect.center = (600, 300)
 
-font_size_60 = pygame.font.Font('my_font.ttf', 60)
+font_size_60 = pygame.font.Font('nice_font.ttf', 60)
 StartGame = font_size_60.render('Start Game', True, "Black", "White")
 StartGameRect = StartGame.get_rect() 
 StartGameRect.center = (600, 600)
 
-font_size_40 = pygame.font.Font('my_font.ttf', 40)
+font_size_40 = pygame.font.Font('nice_font.ttf', 60)
+
+#MF playing music
+#initializes all the game sound effects and the game music
+pickUpSound = pygame.mixer.Sound('present_pick_up.mp3') 
+pickUpSound.set_volume(0.8)
+pygame.mixer.music.load('jingle_bells.mp3')
+quack = pygame.mixer.Sound('random_quack.mp3')
+#plays the game music in a infinite loop
+pygame.mixer.music.play(-1, 0.0)
+quack.play(loops = -1)
+
 
 #MS - These are the fonts and messages for the how to play screen.
 #These fonts are converted to rectangles so they can be placed acurately on the screen.
@@ -361,13 +372,6 @@ TitleSurface0 = font_size_80.render('No', True, "White", "Black")
 TitleSurfaceRect0 = TitleSurface0.get_rect() 
 TitleSurfaceRect0.center = (900, 600)
 
-#initializes all the game sound effects and the game music
-pickUpSound = pygame.mixer.Sound('item-equip-6904.mp3') 
-pygame.mixer.music.load('Distant-Sky-Epic-Hybrid-Music-chosic.com_.mp3')
-#plays the game music in a infinite loop
-pygame.mixer.music.play(-1, 0.0)
-
-
 
 #MW function that blits (render sprites onto a background - SH) the intro screen
 def intro():
@@ -387,7 +391,7 @@ def how_to_play():
 
 #MS - This is the function that, when called, remindes the player to click e to pick up a present.
 def click_e():
-    font = pygame.font.Font('my_font.ttf', 40)
+    font = pygame.font.Font('nice_font.ttf', 40)
     e_button = font.render('click E to pick up', False, (0,0,0))
     e_button_rect = e_button.get_rect(center = (400,400))
     screen.blit(e_button, e_button_rect)
@@ -815,6 +819,23 @@ while True:
         #MW reinitializes all the variables so that the game can start again at the exact same state
         if startOver:
             #MW makes it so the user isnt prompted with press e too pick a present in their second playthrough
+            for i in centers:
+                i.clear()
+            for i in range(4):
+                centers[0].append(sprites[0][i].get_rect(center = (1305,1390)))
+                centers[1].append(sprites[1][i].get_rect(center = (-495,3010)))
+                centers[2].append(sprites[2][i].get_rect(center = (800,200)))
+                centers[3].append(sprites[3][i].get_rect(center = (2025,675)))
+                centers[4].append(sprites[4][i].get_rect(center = (1845,-585)))#SH - Resets the position of the enemy (#EY)
+            scary = False
+            grace = False
+            scare_time = 0
+            grace_time = 0
+            step_combo = [0,0,0,0,0]
+            frame_count = 0
+            directions = [1,1,1,1,1]
+            positions = [0,0,0,0,0]
+            step_max = [3,3,3,3,3]
             timesPlayed +=1
             #MW gets new start time 
             start_time = pygame.time.get_ticks()
@@ -871,6 +892,23 @@ while True:
         screen.blit(score_message,score_message_rect)
         
         if startOver:
+            for i in centers:
+                i.clear()
+            for i in range(4):
+                centers[0].append(sprites[0][i].get_rect(center = (1305,1390)))
+                centers[1].append(sprites[1][i].get_rect(center = (-495,3010)))
+                centers[2].append(sprites[2][i].get_rect(center = (800,200)))
+                centers[3].append(sprites[3][i].get_rect(center = (2025,675)))
+                centers[4].append(sprites[4][i].get_rect(center = (1845,-585)))#SH - Resets the position of the enemy (#EY)
+            scary = False
+            grace = False
+            scare_time = 0
+            grace_time = 0
+            step_combo = [0,0,0,0,0]
+            frame_count = 0
+            directions = [1,1,1,1,1]
+            positions = [0,0,0,0,0]
+            step_max = [3,3,3,3,3]
             timesPlayed +=1
             start_time = pygame.time.get_ticks()
             ground_rect.x = -7*tile_size
