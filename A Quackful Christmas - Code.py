@@ -36,16 +36,16 @@ present_index = 0 #SH - Tracks what present the user is trying to find; is used 
 present_appearances = [True, False, False, False, False, False, False, False]
 
 # EY: Enemy goose related variables
-step_combo = [0,0,0,0,0]
-frame_count = 0
 goose_move = 80
+centers = [[], [], [], [], [], [], [], [], [], []]
+sprites = [[], [], [], [], [], [], [], [], [], []]
 scare_time = 0
 scary = False
-directions = [1,1,1,1,1]
-positions = [0,0,0,0,0]
-centers = [[], [], [], [], []]
-sprites = [[], [], [], [], []]
-step_max = [3,3,3,3,3]
+step_combo = [0,0,0,0,0,0,0,0,0,0]
+frame_count = 0
+directions = [1,1,1,1,1,1,1,1,1,1]
+positions = [0,0,0,0,0,0,0,0,0,0]
+step_max = [3,3,3,3,3,3,3,3,3,3]
 grace_time = 0
 grace = False
 
@@ -155,6 +155,11 @@ for i in range(4):
     centers[2].append(sprites[2][i].get_rect(center = (800,200)))
     centers[3].append(sprites[3][i].get_rect(center = (2025,675)))
     centers[4].append(sprites[4][i].get_rect(center = (1845,-585)))
+    centers[5].append(sprites[5][i].get_rect(center = (1800,1900)))
+    centers[6].append(sprites[5][i].get_rect(center = (800,405)))
+    centers[7].append(sprites[5][i].get_rect(center = (675,1930)))
+    centers[8].append(sprites[5][i].get_rect(center = (415,-230)))
+    centers[9].append(sprites[5][i].get_rect(center = (1755,310)))
 
 def valid_range(center_val):
     range_val = [1, 2, 3, 4]
@@ -729,10 +734,6 @@ while True:
                     present_appearances[present_index + 1] = True
                     collected_presents.append([present_image_list[present_index],random_present_list[present_index]])
                     present_index+=1
-        
-        #SH - Checks if the user collides with the enemy 
-        # EY: I'm unsure if going back 250 will cause a bug or not... 
-
         #MW checks if the user pressed the screen            
         if event.type == pygame.MOUSEBUTTONDOWN:
             #MW checks if the user pressed the start button in the intro
@@ -826,16 +827,21 @@ while True:
                 centers[1].append(sprites[1][i].get_rect(center = (-495,3010)))
                 centers[2].append(sprites[2][i].get_rect(center = (800,200)))
                 centers[3].append(sprites[3][i].get_rect(center = (2025,675)))
-                centers[4].append(sprites[4][i].get_rect(center = (1845,-585)))#SH - Resets the position of the enemy (#EY)
-            scary = False
-            grace = False
+                centers[4].append(sprites[4][i].get_rect(center = (1845,-585)))
+                centers[5].append(sprites[5][i].get_rect(center = (1800,1900)))
+                centers[6].append(sprites[5][i].get_rect(center = (800,405)))
+                centers[7].append(sprites[5][i].get_rect(center = (675,1930)))
+                centers[8].append(sprites[5][i].get_rect(center = (415,-230)))
+                centers[9].append(sprites[5][i].get_rect(center = (1755,310)))#SH - Resets the position of the enemy (#EY)
             scare_time = 0
-            grace_time = 0
-            step_combo = [0,0,0,0,0]
+            scary = False
+            step_combo = [0,0,0,0,0,0,0,0,0,0]
             frame_count = 0
-            directions = [1,1,1,1,1]
-            positions = [0,0,0,0,0]
-            step_max = [3,3,3,3,3]
+            directions = [1,1,1,1,1,1,1,1,1,1]
+            positions = [0,0,0,0,0,0,0,0,0,0]
+            step_max = [3,3,3,3,3,3,3,3,3,3]
+            grace_time = 0
+            grace = False
             timesPlayed +=1
             #MW gets new start time 
             start_time = pygame.time.get_ticks()
@@ -863,14 +869,6 @@ while True:
             random_red_present = initialize_present_position(red_present, red_present_random_positions)
             random_purple_present = initialize_present_position(purple_present, purple_present_random_positions)
             random_present_list = [random_blue_present, random_orange_present, random_green_present, random_yellow_present, random_teal_present, random_red_present, random_purple_present, random_purple_present]
-            for i in centers:
-                i.clear()
-            for i in range(4):
-                centers[0].append(sprites[0][i].get_rect(center = (1305,1390)))
-                centers[1].append(sprites[1][i].get_rect(center = (-495,3010)))
-                centers[2].append(sprites[2][i].get_rect(center = (2385,405)))
-                centers[3].append(sprites[3][i].get_rect(center = (2025,675)))
-                centers[4].append(sprites[4][i].get_rect(center = (1845,-585))) #SH - Resets the position of the enemy (#EY) 
             startOver = False
             
         
@@ -899,16 +897,21 @@ while True:
                 centers[1].append(sprites[1][i].get_rect(center = (-495,3010)))
                 centers[2].append(sprites[2][i].get_rect(center = (800,200)))
                 centers[3].append(sprites[3][i].get_rect(center = (2025,675)))
-                centers[4].append(sprites[4][i].get_rect(center = (1845,-585)))#SH - Resets the position of the enemy (#EY)
-            scary = False
-            grace = False
+                centers[4].append(sprites[4][i].get_rect(center = (1845,-585)))
+                centers[5].append(sprites[5][i].get_rect(center = (1800,1900)))
+                centers[6].append(sprites[5][i].get_rect(center = (800,405)))
+                centers[7].append(sprites[5][i].get_rect(center = (675,1930)))
+                centers[8].append(sprites[5][i].get_rect(center = (415,-230)))
+                centers[9].append(sprites[5][i].get_rect(center = (1755,310)))#SH - Resets the position of the enemy (#EY)
             scare_time = 0
-            grace_time = 0
-            step_combo = [0,0,0,0,0]
+            scary = False
+            step_combo = [0,0,0,0,0,0,0,0,0,0]
             frame_count = 0
-            directions = [1,1,1,1,1]
-            positions = [0,0,0,0,0]
-            step_max = [3,3,3,3,3]
+            directions = [1,1,1,1,1,1,1,1,1,1]
+            positions = [0,0,0,0,0,0,0,0,0,0]
+            step_max = [3,3,3,3,3,3,3,3,3,3]
+            grace_time = 0
+            grace = False
             timesPlayed +=1
             start_time = pygame.time.get_ticks()
             ground_rect.x = -7*tile_size
@@ -931,14 +934,6 @@ while True:
             random_red_present = initialize_present_position(red_present, red_present_random_positions)
             random_purple_present = initialize_present_position(purple_present, purple_present_random_positions)
             random_present_list = [random_blue_present, random_orange_present, random_green_present, random_yellow_present, random_teal_present, random_red_present, random_purple_present, random_purple_present]
-            for i in centers:
-                i.clear()
-            for i in range(4):
-                centers[0].append(sprites[0][i].get_rect(center = (1305,1390)))
-                centers[1].append(sprites[1][i].get_rect(center = (-495,3010)))
-                centers[2].append(sprites[2][i].get_rect(center = (2385,405)))
-                centers[3].append(sprites[3][i].get_rect(center = (2025,675)))
-                centers[4].append(sprites[4][i].get_rect(center = (1845,-585))) # EY
             startOver = False
             
     #MW updates the screen        
