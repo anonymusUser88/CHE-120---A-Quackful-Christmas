@@ -115,6 +115,10 @@ goose_right = pygame.transform.scale(goose_right, (tile_size,tile_size))
 goose_left = pygame.image.load("goose_left.png").convert_alpha()
 goose_left = pygame.transform.scale(goose_left, (tile_size,tile_size))
 
+#MF adding arrow
+arrow = pygame.image.load('arrow.png').convert_alpha()
+arrow = pygame.transform.scale(arrow, (60,40))
+
 for i in sprites:
     i.append(goose_left.copy())
     i.append(goose_right.copy())
