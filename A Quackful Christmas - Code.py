@@ -268,15 +268,15 @@ blue_present_random_positions = [(1305,1390),(-495,3010),(2385,405),(2025,675),(
 
 orange_present_random_positions = [(-495, -1490),(315, -230),(1000, 895),(2115, -230),(3465, 40),(1800, 1900)]
 
-green_present_random_positions = [(-270,3060),(2000,3035),(3300,3050),(2450,540),(3300,-1530),(800,-1260)]
+green_present_random_positions = [(675,1930),(3280,1750),(3460,2830),(1755, 310),(855,-140),(-45,-410)]
 
-yellow_present_random_positions = [(-270,-3060),(2000,900),(2800,-100),(500,200),(1800,1900),(220,1260)]
+yellow_present_random_positions = [(1305,1390),(-495,3010),(855,-140),(1000, 895),(675,1930),(-495, -1490)]
 
-teal_present_random_positions = [(-270,3060),(2000,3035),(3300,3050),(2450,540),(3300,-1530),(800,-1260)]
+teal_present_random_positions = [(1755, 310),(1000, 895),(2385,405),(1845,-585),(-45,-410),(3460,2830)]
 
-red_present_random_positions = [(220,1260),(1800,1900),(500,200),(2800,-100),(1000,900),(-300,-1260)]
+red_present_random_positions = [(1305,1390),(1755, 310),(315, -230),(2385,1935),(3280,1750),(3460,2830)]
 
-purple_present_random_positions = [(800,-1260),(3300,-1530),(2450,540),(3300,3050),(2000,3035),(-270,3060)]
+purple_present_random_positions = [(-495,3010),(1800, 1900),(315, -230),(2385,405),(2025,675),(675,1930)]
 
 #SH - A function that initializes the position of a present; its parameters are the present, and the associated list of potential positions.
 #The function chooses a random position from the associated list, and returns the rectangle of the present at that position.
