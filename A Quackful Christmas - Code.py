@@ -374,13 +374,6 @@ TitleSurface0 = font_size_80.render('No', True, "White", "Black")
 TitleSurfaceRect0 = TitleSurface0.get_rect() 
 TitleSurfaceRect0.center = (900, 600)
 
-#initializes all the game sound effects and the game music
-pickUpSound = pygame.mixer.Sound('item-equip-6904.mp3') 
-pygame.mixer.music.load('Distant-Sky-Epic-Hybrid-Music-chosic.com_.mp3')
-#plays the game music in a infinite loop
-pygame.mixer.music.play(-1, 0.0)
-
-
 
 #MW function that blits (render sprites onto a background - SH) the intro screen
 def intro():
