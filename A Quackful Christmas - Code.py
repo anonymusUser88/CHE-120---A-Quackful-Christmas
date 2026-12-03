@@ -789,9 +789,9 @@ while True:
         if event.type == pygame.MOUSEBUTTONDOWN:
             #MW checks if the user pressed the start button in the intro
             if StartGameRect.collidepoint(event.pos):
-                #MW allows the how to play section of the game to start and the intro section to end
-                how_to_play_start = True
+                #IM - When the player clicks the start game button, allows the intro screen to end and the cutscene to start
                 introStart = False
+                introCutscene = True
             elif dia_arrow_rect.collidepoint(event.pos) and not introCutscene2:
                 #IM - When the player clicks the dialogue arrow the first time
                 introCutscene1 = False
