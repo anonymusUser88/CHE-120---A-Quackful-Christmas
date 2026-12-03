@@ -1,6 +1,6 @@
 #Department of Chemical Engineering, Faculty of Engineering
 #University of Waterloo
-#26/11/2026
+#08/12/2026
 #MW = Marcus Wright, MS = Michael Small - Original Comments 
 
 #SH = Sethumi Hapuarachchi
@@ -63,7 +63,7 @@ pygame.display.set_caption("A Quackful Christmas")
 
 #MW imports all of the images and image rectangles for the game
 #MW floor design for the game
-ground = pygame.image.load("new_blank_map.png").convert_alpha()
+ground = pygame.image.load("background_map.png").convert_alpha()
 ground=pygame.transform.scale(ground, (52*tile_size,53*tile_size))
 ground_rect = ground.get_rect(topleft = (-7*tile_size,-18*tile_size))
 
@@ -115,14 +115,14 @@ goose_right = pygame.transform.scale(goose_right, (tile_size,tile_size))
 goose_left = pygame.image.load("goose_left.png").convert_alpha()
 goose_left = pygame.transform.scale(goose_left, (tile_size,tile_size))
 
-#MF adding arrow
+#MF adding arrow that shows where the present is
 arrow = pygame.image.load('arrow.png').convert_alpha()
 arrow = pygame.transform.scale(arrow, (60,40))
 
 #IM - Adding dialogue arrow
 dia_arrow = pygame.image.load('dia_arrow.png').convert_alpha()
 dia_arrow = pygame.transform.scale(dia_arrow, (60,40))
-dia_arrow_rect = dia_arrow.get_rect(topright = (1160,760))
+dia_arrow_rect = dia_arrow.get_rect(topright = (1160,700))
 
 #IM - Adding intro cutscene background
 intro_cutscene_back = pygame.image.load('intro_cutscene1.png').convert_alpha()
@@ -792,7 +792,7 @@ while True:
             if StartGameRect.collidepoint(event.pos):
                 #IM - When the player clicks the start game button, allows the intro screen to end and the cutscene to start
                 introStart = False
-                introCutscene = True
+                introCutscene1 = True
             elif dia_arrow_rect.collidepoint(event.pos) and not introCutscene2:
                 #IM - When the player clicks the dialogue arrow the first time
                 introCutscene1 = False
@@ -885,9 +885,9 @@ while True:
         screen.blit(textSurfaceObj9,textRectObj9)
         screen.blit(TitleSurface0,TitleSurfaceRect0)
         
-        #MW reinitializes all the variables so that the game can start again at the exact same state
+        #MW reinitializes all the variables so that the game can start again at the exact same state (SH - this same code is done if the player collects all the presents)
         if startOver:
-            #MW makes it so the user isnt prompted with press e too pick a present in their second playthrough
+            #EY Resets the positions of the enemy geese
             for i in centers:
                 i.clear()
             for i in range(4):
@@ -900,7 +900,7 @@ while True:
                 centers[6].append(sprites[5][i].get_rect(center = (800,405)))
                 centers[7].append(sprites[5][i].get_rect(center = (675,1930)))
                 centers[8].append(sprites[5][i].get_rect(center = (415,-230)))
-                centers[9].append(sprites[5][i].get_rect(center = (2000,500)))#SH - Resets the position of the enemy (#EY)
+                centers[9].append(sprites[5][i].get_rect(center = (2000,500)))
             scare_time = 0
             scary = False
             step_combo = [0,0,0,0,0,0,0,0,0,0]
@@ -910,7 +910,8 @@ while True:
             step_max = [3,3,3,3,3,3,3,3,3,3]
             grace_time = 0
             grace = False
-            timesPlayed +=1
+            
+            timesPlayed +=1 #MW makes it so the user isnt prompted with press e too pick a present in their second playthrough
             #MW gets new start time 
             start_time = pygame.time.get_ticks()
             ground_rect.x = -7*tile_size
@@ -970,7 +971,7 @@ while True:
                 centers[6].append(sprites[5][i].get_rect(center = (800,405)))
                 centers[7].append(sprites[5][i].get_rect(center = (675,1930)))
                 centers[8].append(sprites[5][i].get_rect(center = (415,-230)))
-                centers[9].append(sprites[5][i].get_rect(center = (2000,500)))#SH - Resets the position of the enemy (#EY)
+                centers[9].append(sprites[5][i].get_rect(center = (2000,500))) 
             scare_time = 0
             scary = False
             step_combo = [0,0,0,0,0,0,0,0,0,0]
@@ -980,6 +981,7 @@ while True:
             step_max = [3,3,3,3,3,3,3,3,3,3]
             grace_time = 0
             grace = False
+            
             timesPlayed +=1
             start_time = pygame.time.get_ticks()
             ground_rect.x = -7*tile_size
