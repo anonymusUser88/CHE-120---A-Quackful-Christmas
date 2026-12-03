@@ -434,6 +434,7 @@ def intro_cutscene2():
     screen.blit(introCutsceneDialogue2L1, introCutsceneDialogue2L1_Rect)
     screen.blit(introCutsceneDialogue2L2, introCutsceneDialogue2L2_Rect)
     screen.blit(introCutsceneDialogue2L3, introCutsceneDialogue2L3_Rect)
+    screen.blit(dia_arrow, dia_arrow_rect)
     
 #MS - This is the function that blits all the how to play fonts and messages onto the screen.
 def how_to_play():
