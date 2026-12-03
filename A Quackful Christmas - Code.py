@@ -124,6 +124,10 @@ dia_arrow = pygame.image.load('dia_arrow.png').convert_alpha()
 dia_arrow = pygame.transform.scale(dia_arrow, (60,40))
 dia_arrow_rect = dia_arrow.get_rect(topright = (1160,760))
 
+#IM - Adding intro cutscene background
+intro_cutscene_back = pygame.image.load('intro_cutscene1.png').convert_alpha()
+intro_cutscene_rect = intro_cutscene_back.get_rect(topleft = (0,0))
+
 for i in sprites:
     i.append(goose_left.copy())
     i.append(goose_right.copy())
