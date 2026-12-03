@@ -117,6 +117,11 @@ goose_left = pygame.transform.scale(goose_left, (tile_size,tile_size))
 arrow = pygame.image.load('arrow.png').convert_alpha()
 arrow = pygame.transform.scale(arrow, (60,40))
 
+#IM - Adding dialogue arrow
+dia_arrow = pygame.image.load('dia_arrow.png').convert_alpha()
+dia_arrow = pygame.transform.scale(dia_arrow, (60,40))
+dia_arrow_rect = dia_arrow.get_rect(topright = (1160,760))
+
 for i in sprites:
     i.append(goose_left.copy())
     i.append(goose_right.copy())
@@ -313,7 +318,9 @@ StartGame = font_size_60.render('Start Game', True, "Black", "White")
 StartGameRect = StartGame.get_rect() 
 StartGameRect.center = (600, 600)
 
-font_size_40 = pygame.font.Font('nice_font.ttf', 60)
+font_size_40 = pygame.font.Font('nice_font.ttf', 40)
+
+font_size_30 = pygame.font.Font('nice_font.ttf', 30)
 
 #MF playing music
 #initializes all the game sound effects and the game music
@@ -326,6 +333,25 @@ pygame.mixer.music.play(-1, 0.0)
 quack.play(loops = -1)
 jumpScareQuack = pygame.mixer.Sound('quack_scare.mp3')
 jumpScareQuack.set_volume(1.0)
+
+#IM - These are the fonts and messages for the intro cutscene.
+introCutsceneDialogue1L1 = font_size_30.render('On the night of Christmas Eve, Santa was riding through the Waterloo sky', True, 'Black', 'White')
+introCutsceneDialogue1L1_Rect = introCutsceneDialogue1L1.get_rect(topleft = (20,650))
+
+introCutsceneDialogue1L2 = font_size_30.render('with his reindeer. After an unfortunate encounter with a goose, a couple', True, 'Black', 'White')
+introCutsceneDialogue1L2_Rect = introCutsceneDialogue1L2.get_rect(topleft = (20,700))
+
+introCutsceneDialogue1L3 = font_size_30.render('presents fall out of his sleigh!', True, 'Black', 'White')
+introCutsceneDialogue1L3_Rect = introCutsceneDialogue1L3.get_rect(topleft = (20,750))
+
+introCutsceneDialogue2L1 = font_size_30.render('He needs those presents or Christmas will be ruined (for approximately', True, 'Black', 'White')
+introCutsceneDialogue2L1_Rect = introCutsceneDialogue2L1.get_rect(topleft = (20,650))
+
+introCutsceneDialogue2L2 = font_size_30.render('7 children)! Help Santa collect those presents! Beware: the', True, 'Black', 'White')
+introCutsceneDialogue2L2_Rect = introCutsceneDialogue2L2.get_rect(topleft = (20,700))
+
+introCutsceneDialogue2L3 = font_size_30.render('geese might out for vengeance.', True, 'Black', 'White')
+introCutsceneDialogue2L3_Rect = introCutsceneDialogue2L3.get_rect(topleft = (20,750))
 
 #MS - These are the fonts and messages for the how to play screen.
 #These fonts are converted to rectangles so they can be placed acurately on the screen.
@@ -386,6 +412,23 @@ def intro():
     screen.blit(TitleSurface, TitleSurfaceRect) 
     screen.blit(StartGame, StartGameRect) 
 
+#IM - Function that blits the first part of the intro cutscene
+def intro_cutscene1():
+    screen.fill('White')
+    screen.blit(intro_cutscene_back, intro_cutscene_back_rect)
+    screen.blit(introCutsceneDialogue1L1, introCutsceneDialogue1L1_Rect)
+    screen.blit(introCutsceneDialogue1L2, introCutsceneDialogue1L2_Rect)
+    screen.blit(introCutsceneDialogue1L3, introCutsceneDialogue1L3_Rect)
+    screen.blit(dia_arrow, dia_arrow_rect)
+
+#IM - Function that blits the second part of the intro cutscene
+def intro_cutscene2():
+    screen.fill('White')
+    screen.blit(intro_cutscene_back, intro_cutscene_back_rect)
+    screen.blit(introCutsceneDialogue2L1, introCutsceneDialogue2L1_Rect)
+    screen.blit(introCutsceneDialogue2L2, introCutsceneDialogue2L2_Rect)
+    screen.blit(introCutsceneDialogue2L3, introCutsceneDialogue2L3_Rect)
+    
 #MS - This is the function that blits all the how to play fonts and messages onto the screen.
 def how_to_play():
     screen.fill('Grey')
@@ -743,6 +786,14 @@ while True:
                 #MW allows the how to play section of the game to start and the intro section to end
                 how_to_play_start = True
                 introStart = False
+            elif dia_arrow_rect.collidepoint(event.pos) and not introCutscene2:
+                #IM - When the player clicks the dialogue arrow the first time
+                introCutscene1 = False
+                introCutscene2 = True
+            elif dia_arrow_rect.collidepoint(event.pos) and introCutscene2:
+                #IM - When the player clicks the dialogue arrow the second time
+                introCutscene2 = False
+                how_to_play_start = True
             #MW checks if the user pressed the play again button    
             elif textRectObj5.collidepoint(event.pos) or textRectObj9.collidepoint(event.pos): 
                 #starts the game over
@@ -760,6 +811,12 @@ while True:
     #MW checks a boolean variable for whether or not the intro should be blit onto the screen            
     if introStart:
         intro() #Then, the related function is called
+
+    elif introCutscene1:
+        intro_cutscene1()
+
+    elif introCutscene2:
+        intro_cutscene2()
         
     #MW - The same applies to the how to play portion of the game    
     elif how_to_play_start:
