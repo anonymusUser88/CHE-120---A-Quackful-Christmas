@@ -51,6 +51,8 @@ grace = False
 
 #MW game state variables
 introStart = True
+introCutscene1 = None
+introCutscene2 = None
 controlStart = None
 floor1Start = None
 how_to_play_start = None
