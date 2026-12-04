@@ -35,7 +35,7 @@ present_index = 0 #SH - Tracks what present the user is trying to find; is used 
 #There is one extra variable in this list, and all associated ones so the functions we created below can work
 present_appearances = [True, False, False, False, False, False, False, False]
 
-# EY: Enemy goose related variables
+# EY: Setting enemy goose related variables
 goose_move = 80
 centers = [[], [], [], [], [], [], [], [], [], []]
 sprites = [[], [], [], [], [], [], [], [], [], []]
@@ -105,7 +105,7 @@ full_heart = pygame.image.load("full_heart.png").convert_alpha()
 full_heart = pygame.transform.scale(full_heart, (70, 70))
 full_heart_rect = full_heart.get_rect(topright = (0, 730))
 
-# EY Geese loading
+# EY Geese sprite loading
 goose_forward = pygame.image.load("goose_up.png").convert_alpha()
 goose_forward = pygame.transform.scale(goose_forward, (tile_size,tile_size))
 goose_back = pygame.image.load("goose_down.png").convert_alpha()
@@ -128,6 +128,7 @@ dia_arrow_rect = dia_arrow.get_rect(topright = (1160,700))
 intro_cutscene_back = pygame.image.load('intro_cutscene1.png').convert_alpha()
 intro_cutscene_back_rect = intro_cutscene_back.get_rect(topleft = (0,0))
 
+# EY A replica of each goose is made into the sprites array allowing for 10 individual geese
 for i in sprites:
     i.append(goose_left.copy())
     i.append(goose_right.copy())
@@ -137,6 +138,8 @@ for i in sprites:
 goose_jumpscare = pygame.image.load("goose_jumpscare.png").convert_alpha()
 goose_jumpscare = pygame.transform.scale(goose_jumpscare, (500,500))
 
+# EY Loads in the sprite that will be over the player to indicate the "grace period" 
+# EY .set_alpha() keeps the sprite partly transperant
 grace_block = pygame.image.load("grace_aura.png").convert_alpha()
 grace_block = pygame.transform.scale(grace_block, (70,70))
 grace_block.set_alpha(128)
@@ -158,8 +161,7 @@ red_present = pygame.transform.scale(red_present, (tile_size, tile_size))
 purple_present = pygame.image.load('purple_present.png')
 purple_present = pygame.transform.scale(purple_present, (tile_size, tile_size))
 
-# EY: Goose Functions
-# EY setting the positions
+# EY Setting the positions of all 10 geese ensuring all 4 sprites for each goose has the same rect
 for i in range(4):
     centers[0].append(sprites[0][i].get_rect(center = (1305,1390)))
     centers[1].append(sprites[1][i].get_rect(center = (-495,3010)))
@@ -172,9 +174,11 @@ for i in range(4):
     centers[8].append(sprites[5][i].get_rect(center = (415,-230)))
     centers[9].append(sprites[5][i].get_rect(center = (2000,500)))
 
+# EY Checks for which directions the goose cannot travel in due to a barricade
 def valid_range(center_val):
     range_val = [1, 2, 3, 4]
     temp_rect = center_val.copy()
+# EY goose checks in all 4 possible directions at three different distances to minimize collisions
     for s in range(20, 61, 20):
         for tile in tile_list:
             temp_rect.x -= s
@@ -191,8 +195,10 @@ def valid_range(center_val):
             if temp_rect.colliderect(tile[1]) and 4 in range_val:
                 range_val.remove(4)
             temp_rect.y += s
+# EY returns list containing all possible directions
     return range_val
 
+# EY same as valid_range but instead checks individual directions rather than all
 def valid_move(goose_rect, goose_dir):
     temp_rect = goose_rect.copy()
     for s in range(20, 61, 20):
@@ -232,6 +238,7 @@ def goose_movement(timer, center_list, sprite_list, index):
             if step_combo[index] >= step_max[index]:
                 step_max[index] = random.randint(3,10)
                 step_combo[index] = 0
+# if the possible directions are 0 then the goose will reverse movement in order to get out of a collision
         else:
             if directions[index] == 1:
                 directions[index] = 2
@@ -851,7 +858,10 @@ while True:
         frame_count += 1
         #SH - Shows the user's lives in the bottom left
         showLives()
+
+        # EY creates the goose jumpscare when you collide with a goose by copying the player's rect
         goose_jumpscare_rect = goose_jumpscare.get_rect(center=(player_rect.x, player_rect.y))
+        # EY the grace block also copies the player's rect
         grace_block_rect = player_rect.copy()
         for i in centers:
             if player_rect.colliderect(i[0]) and not grace:
@@ -859,7 +869,7 @@ while True:
                 grace = True
                 lives -= 1
                 jumpScareQuack.play()
-
+# EY have it so that for a certain period of loops the player is invulnerable to geese
         if grace:
             if grace_time <= 100:
                 grace_time += 1
@@ -867,6 +877,7 @@ while True:
             else:
                 grace = False
                 grace_time = 0
+# EY have it so that for a certain period of loops the player's screen has the goose on it
         if scary:
             if scare_time <= 50:
                 screen.blit(goose_jumpscare, goose_jumpscare_rect)
@@ -887,7 +898,7 @@ while True:
         
         #MW reinitializes all the variables so that the game can start again at the exact same state (SH - this same code is done if the player collects all the presents)
         if startOver:
-            #EY Resets the positions of the enemy geese
+            # EY resets all goose related variables
             for i in centers:
                 i.clear()
             for i in range(4):
@@ -959,6 +970,7 @@ while True:
         screen.blit(score_message,score_message_rect)
         
         if startOver:
+            # EY resets all goose related variables
             for i in centers:
                 i.clear()
             for i in range(4):
