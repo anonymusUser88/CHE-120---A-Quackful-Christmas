@@ -628,31 +628,28 @@ def point_arrow():
         return None
     return random_present_list[present_index]
 
-
 def draw_arrow():
     #MF targets where to draw the arrow
     target = point_arrow()
     if target is None:
         return
-    #MF calculates the center of the target to point at it accurately and creates a straight line to point at
-    dx = target.centerx - player_rect.centerx
-    dy = target.centery - player_rect.centery
-    distance = math.hypot(dx,dy)
+    #MF calculates the center of the target and measures distance to it 
+    distance_x = target.centerx - player_rect.centerx
+    distance_y = target.centery - player_rect.centery
+    distance = math.hypot(distance_x,distance_y)
     #MF arrow disappears when player is next to present 
     if distance <130:
-        return
+        return None
 
     #MF calculates angle to arrow to figure out how to rotate the arrow image to point
-    angle = math.degrees(math.atan2(-dy, dx))
+    angle = math.degrees(math.atan2(-distance_y, distance_x))
     rotated_arrow = pygame.transform.rotate(arrow, angle)
-    
-    arrow_x = player_rect.centerx + (dx / distance * 80)
-    arrow_y = player_rect.centery + (dy / distance * 80)
+
+    #MF shrinks direction and adds 80 pixels to make arrow orbit the player
+    arrow_x = player_rect.centerx + (distance_x / distance * 80)
+    arrow_y = player_rect.centery + (distance_y / distance * 80)
     arrow_rect = rotated_arrow.get_rect(center = (arrow_x, arrow_y))
     screen.blit(rotated_arrow, arrow_rect)
-
-
-
 
 #MS - This matrix-list makes up the entirety of the map. 
 #It is a really efficient way to blit hundreds of objects without taking up hundreds of lines of code.
