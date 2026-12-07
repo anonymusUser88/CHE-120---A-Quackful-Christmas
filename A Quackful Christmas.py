@@ -1,12 +1,14 @@
-#Department of Chemical Engineering, Faculty of Engineering
-#University of Waterloo
-#08/12/2026
-#MW = Marcus Wright, MS = Michael Small - Original Comments 
+'''
+Department of Chemical Engineering, Faculty of Engineering
+University of Waterloo
+08/12/2026
+MW = Marcus Wright, MS = Michael Small - Original Comments 
 
-#SH = Sethumi Hapuarachchi
-#MF = Manal Fatima
-#IM = Isabella Madduma
-#EY = Ethan Yee
+SH = Sethumi Hapuarachchi
+MF = Manal Fatima
+IM = Isabella Madduma
+EY = Ethan Yee
+'''
 
 #MW: Imports all the necessary modules
 import pygame , sys
@@ -35,7 +37,7 @@ present_index = 0 #SH - Tracks what present the user is trying to find; is used 
 #There is one extra variable in this list, and all associated ones so the functions we created below can work
 present_appearances = [True, False, False, False, False, False, False, False]
 
-# EY: Setting enemy goose related variables
+#EY: Setting enemy goose related variables
 goose_move = 80
 centers = [[], [], [], [], [], [], [], [], [], []]
 sprites = [[], [], [], [], [], [], [], [], [], []]
@@ -46,6 +48,8 @@ frame_count = 0
 directions = [1,1,1,1,1,1,1,1,1,1]
 positions = [0,0,0,0,0,0,0,0,0,0]
 step_max = [3,3,3,3,3,3,3,3,3,3]
+goose_initial_positions = [(1305,1390), (-495,3010), (800,200), (2025,675), (1845,-585), (1800,1900), (800,405), (675,1930), (415,-230), (2000,500)]
+
 grace_time = 0
 grace = False
 
@@ -105,7 +109,7 @@ full_heart = pygame.image.load("full_heart.png").convert_alpha()
 full_heart = pygame.transform.scale(full_heart, (70, 70))
 full_heart_rect = full_heart.get_rect(topright = (0, 730))
 
-# EY Geese sprite loading
+#EY Geese sprite loading
 goose_forward = pygame.image.load("goose_up.png").convert_alpha()
 goose_forward = pygame.transform.scale(goose_forward, (tile_size,tile_size))
 goose_back = pygame.image.load("goose_down.png").convert_alpha()
@@ -128,7 +132,7 @@ dia_arrow_rect = dia_arrow.get_rect(topright = (1160,700))
 intro_cutscene_back = pygame.image.load('intro_cutscene1.png').convert_alpha()
 intro_cutscene_back_rect = intro_cutscene_back.get_rect(topleft = (0,0))
 
-# EY A replica of each goose is made into the sprites array allowing for 10 individual geese
+#EY A replica of each goose is made into the sprites array allowing for 10 individual geese
 for i in sprites:
     i.append(goose_left.copy())
     i.append(goose_right.copy())
@@ -138,8 +142,8 @@ for i in sprites:
 goose_jumpscare = pygame.image.load("goose_jumpscare.png").convert_alpha()
 goose_jumpscare = pygame.transform.scale(goose_jumpscare, (500,500))
 
-# EY Loads in the sprite that will be over the player to indicate the "grace period" 
-# EY .set_alpha() keeps the sprite partly transperant
+#EY Loads in the sprite that will be over the player to indicate the "grace period" 
+#EY .set_alpha() keeps the sprite partly transperant
 grace_block = pygame.image.load("grace_aura.png").convert_alpha()
 grace_block = pygame.transform.scale(grace_block, (70,70))
 grace_block.set_alpha(128)
@@ -161,24 +165,16 @@ red_present = pygame.transform.scale(red_present, (tile_size, tile_size))
 purple_present = pygame.image.load('purple_present.png')
 purple_present = pygame.transform.scale(purple_present, (tile_size, tile_size))
 
-# EY Setting the positions of all 10 geese ensuring all 4 sprites for each goose has the same rect
-for i in range(4):
-    centers[0].append(sprites[0][i].get_rect(center = (1305,1390)))
-    centers[1].append(sprites[1][i].get_rect(center = (-495,3010)))
-    centers[2].append(sprites[2][i].get_rect(center = (800,200)))
-    centers[3].append(sprites[3][i].get_rect(center = (2025,675)))
-    centers[4].append(sprites[4][i].get_rect(center = (1845,-585)))
-    centers[5].append(sprites[5][i].get_rect(center = (1800,1900)))
-    centers[6].append(sprites[5][i].get_rect(center = (800,405)))
-    centers[7].append(sprites[5][i].get_rect(center = (675,1930)))
-    centers[8].append(sprites[5][i].get_rect(center = (415,-230)))
-    centers[9].append(sprites[5][i].get_rect(center = (2000,500)))
+#EY Setting the positions of all 10 geese ensuring all 4 sprites for each goose has the same rect
+for g in range(10):
+    for i in range(4):
+        centers[g].append(sprites[g][i].get_rect(center = goose_initial_positions[g]))
 
-# EY Checks for which directions the goose cannot travel in due to a barricade
+#EY Checks for which directions the goose cannot travel in due to a barricade
 def valid_range(center_val):
     range_val = [1, 2, 3, 4]
     temp_rect = center_val.copy()
-# EY goose checks in all 4 possible directions at three different distances to minimize collisions
+#EY goose checks in all 4 possible directions at three different distances to minimize collisions
     for s in range(20, 61, 20):
         for tile in tile_list:
             temp_rect.x -= s
@@ -195,10 +191,10 @@ def valid_range(center_val):
             if temp_rect.colliderect(tile[1]) and 4 in range_val:
                 range_val.remove(4)
             temp_rect.y += s
-# EY returns list containing all possible directions
+#EY returns list containing all possible directions
     return range_val
 
-# EY same as valid_range but instead checks individual directions rather than all
+#EY same as valid_range but instead checks individual directions rather than all
 def valid_move(goose_rect, goose_dir):
     temp_rect = goose_rect.copy()
     for s in range(20, 61, 20):
@@ -238,7 +234,7 @@ def goose_movement(timer, center_list, sprite_list, index):
             if step_combo[index] >= step_max[index]:
                 step_max[index] = random.randint(3,10)
                 step_combo[index] = 0
-# if the possible directions are 0 then the goose will reverse movement in order to get out of a collision
+#EY if the possible directions are 0 then the goose will reverse movement in order to get out of a collision
         else:
             if directions[index] == 1:
                 directions[index] = 2
@@ -286,17 +282,11 @@ def goose_movement(timer, center_list, sprite_list, index):
 
 #SH - Lists of the random positions for each present
 blue_present_random_positions = [(1305,1390),(-495,3010),(2385,405),(2025,675),(1845,-585),(2385,1935)]
-
 orange_present_random_positions = [(-495, -1490),(315, -230),(1000, 895),(2115, -230),(3465, 40),(1800, 1900)]
-
 green_present_random_positions = [(675,1930),(3280,1750),(3460,2830),(1755, 310),(855,-140),(-45,-410)]
-
 yellow_present_random_positions = [(1305,1390),(-495,3010),(855,-140),(1000, 895),(675,1930),(-495, -1490)]
-
 teal_present_random_positions = [(1755, 310),(1000, 895),(2385,405),(1845,-585),(-45,-410),(3460,2830)]
-
 red_present_random_positions = [(1305,1390),(1755, 310),(315, -230),(2385,1935),(3280,1750),(3460,2830)]
-
 purple_present_random_positions = [(-495,3010),(1800, 1900),(315, -230),(2385,405),(2025,675),(675,1930)]
 
 #SH - A function that initializes the position of a present; its parameters are the present, and the associated list of potential positions.
@@ -363,7 +353,7 @@ introCutsceneDialogue2L1_Rect = introCutsceneDialogue2L1.get_rect(topleft = (20,
 introCutsceneDialogue2L2 = font_size_30.render('7 children)! Help Santa collect those presents! Beware: the', True, 'Black', 'White')
 introCutsceneDialogue2L2_Rect = introCutsceneDialogue2L2.get_rect(topleft = (20,700))
 
-introCutsceneDialogue2L3 = font_size_30.render('geese might out for vengeance.', True, 'Black', 'White')
+introCutsceneDialogue2L3 = font_size_30.render('geese are out for VENGEANCE.', True, 'Black', 'White')
 introCutsceneDialogue2L3_Rect = introCutsceneDialogue2L3.get_rect(topleft = (20,750))
 
 #MS - These are the fonts and messages for the how to play screen.
@@ -492,7 +482,7 @@ def drawFloor10(ground_x, ground_y, moveSpeed):
         #moves y component of tile rectangle
         tile[1].y += ground_y
 
-    # EY:
+    #EY:
     for i in centers:
         for j in i:
             j.x += ground_x
@@ -508,7 +498,7 @@ def drawFloor10(ground_x, ground_y, moveSpeed):
                 ground_rect.x += moveSpeed
                 for i in range(7):
                     random_present_list[i].x += moveSpeed
-                # EY:
+                #EY:
                 for i in centers:
                     for j in i:
                         j.x += moveSpeed
@@ -517,7 +507,7 @@ def drawFloor10(ground_x, ground_y, moveSpeed):
                 ground_rect.x -= moveSpeed
                 for i in range(7):
                     random_present_list[i].x -= moveSpeed
-                # EY:
+                #EY:
                 for i in centers:
                     for j in i:
                         j.x -= moveSpeed
@@ -527,7 +517,7 @@ def drawFloor10(ground_x, ground_y, moveSpeed):
                 ground_rect.y += moveSpeed
                 for i in range(7):
                     random_present_list[i].y += moveSpeed
-                # EY:
+                #EY:
                 for i in centers:
                     for j in i:
                         j.y += moveSpeed
@@ -537,7 +527,7 @@ def drawFloor10(ground_x, ground_y, moveSpeed):
                 ground_rect.y -= moveSpeed
                 for i in range(7):
                     random_present_list[i].y -= moveSpeed
-                # EY:
+                #EY:
                 for i in centers:
                     for j in i:
                         j.y -= moveSpeed
@@ -600,7 +590,7 @@ def movePlayer(player_pos, ground_x, ground_y):
     #MW returns the player positon so that it can be reset with the new value
     return player_pos
 
-#SH - This function responds to whether the random present appearance variable is true or false. If true, the present is blitted onto the screen.
+#SH - This function responds to whether the random present appearance variable of the current present is true or false. If true, the present is blitted onto the screen.
 #This was originally made of functions for each present, but now it is in one
 def presentAppearance():
     if present_appearances[present_index]:
@@ -790,6 +780,7 @@ while True:
                     present_appearances[present_index + 1] = True
                     collected_presents.append([present_image_list[present_index],random_present_list[present_index]])
                     present_index+=1
+                    
         #MW checks if the user pressed the screen            
         if event.type == pygame.MOUSEBUTTONDOWN:
             #MW checks if the user pressed the start button in the intro
@@ -866,6 +857,7 @@ while True:
                 grace = True
                 lives -= 1
                 jumpScareQuack.play()
+                
 # EY have it so that for a certain period of loops the player is invulnerable to geese
         if grace:
             if grace_time <= 100:
@@ -874,6 +866,7 @@ while True:
             else:
                 grace = False
                 grace_time = 0
+                
 # EY have it so that for a certain period of loops the player's screen has the goose on it
         if scary:
             if scare_time <= 50:
@@ -898,17 +891,10 @@ while True:
             # EY resets all goose related variables
             for i in centers:
                 i.clear()
-            for i in range(4):
-                centers[0].append(sprites[0][i].get_rect(center = (1305,1390)))
-                centers[1].append(sprites[1][i].get_rect(center = (-495,3010)))
-                centers[2].append(sprites[2][i].get_rect(center = (800,200)))
-                centers[3].append(sprites[3][i].get_rect(center = (2025,675)))
-                centers[4].append(sprites[4][i].get_rect(center = (1845,-585)))
-                centers[5].append(sprites[5][i].get_rect(center = (1800,1900)))
-                centers[6].append(sprites[5][i].get_rect(center = (800,405)))
-                centers[7].append(sprites[5][i].get_rect(center = (675,1930)))
-                centers[8].append(sprites[5][i].get_rect(center = (415,-230)))
-                centers[9].append(sprites[5][i].get_rect(center = (2000,500)))
+            for g in range(10):
+                for i in range(4):
+                    centers[g].append(sprites[g][i].get_rect(center = goose_initial_positions[g]))
+            
             scare_time = 0
             scary = False
             step_combo = [0,0,0,0,0,0,0,0,0,0]
@@ -970,17 +956,11 @@ while True:
             # EY resets all goose related variables
             for i in centers:
                 i.clear()
-            for i in range(4):
-                centers[0].append(sprites[0][i].get_rect(center = (1305,1390)))
-                centers[1].append(sprites[1][i].get_rect(center = (-495,3010)))
-                centers[2].append(sprites[2][i].get_rect(center = (800,200)))
-                centers[3].append(sprites[3][i].get_rect(center = (2025,675)))
-                centers[4].append(sprites[4][i].get_rect(center = (1845,-585)))
-                centers[5].append(sprites[5][i].get_rect(center = (1800,1900)))
-                centers[6].append(sprites[5][i].get_rect(center = (800,405)))
-                centers[7].append(sprites[5][i].get_rect(center = (675,1930)))
-                centers[8].append(sprites[5][i].get_rect(center = (415,-230)))
-                centers[9].append(sprites[5][i].get_rect(center = (2000,500))) 
+                
+            for g in range(10):
+                for i in range(4):
+                    centers[g].append(sprites[g][i].get_rect(center = goose_initial_positions[g]))
+                
             scare_time = 0
             scary = False
             step_combo = [0,0,0,0,0,0,0,0,0,0]
