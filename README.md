@@ -9,7 +9,6 @@ When running the program, please take the game assets out of their folder, and p
 
 Citations:
 
-
 Intro Cutscene Image: https://activeparents.ca/track-santas-sleigh-with-norad/
 
 Goose Jumpscare Image: https://www.reddit.com/r/Birdsfacingforward/comments/1l4v1dj/death_stare_canada_goose/
