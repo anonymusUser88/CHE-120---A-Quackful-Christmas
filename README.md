@@ -1,6 +1,8 @@
 # CHE-120 Group-Project - A Quackful Christmas - Fall 2026
 This project is for our CHE 120 (Computer Literacy and Programming) group project at the University of Waterloo
 
+By: Sethumi Hapuarachchi, Manal Fatima, Isabella Madduma, Ethan Yee
+
 A remix of the Dana Porter Library Grab game from 2024
 
 Original Game: https://github.com/m3wright/CHE-120-Dana-Porter-Book-Grab/tree/main
